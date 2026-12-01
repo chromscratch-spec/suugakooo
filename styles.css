@@ -1,0 +1,1556 @@
+/* ============================================================================
+   微分積分III テスト対策 — Bright, Tactile Japanese Study App Theme
+   (Studysapuri / mikan inspired: large text, large math, unmistakable buttons)
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --card-sub: #f7f9fc;
+  --border: #dde3ec;
+  --border-strong: #c2ccd9;
+
+  --text: #111827;
+  --text-2: #4b5563;
+  --text-3: #6b7280;
+
+  /* Single trustworthy study blue + semantic green / red */
+  --blue: #1a73e8;
+  --blue-dark: #1558b0;
+  --blue-tint: #ebf3fe;
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --green-tint: #ecfdf3;
+  --red: #e11d48;
+  --red-tint: #fff1f2;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font: "Noto Sans JP", "Inter", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0f141d;
+  --card: #18202c;
+  --card-sub: #1f2937;
+  --border: #2c3748;
+  --border-strong: #3e4d63;
+
+  --text: #f3f4f6;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+
+  --blue: #4d94ff;
+  --blue-dark: #2f74db;
+  --blue-tint: rgba(77, 148, 255, 0.16);
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --green-tint: rgba(34, 197, 94, 0.16);
+  --red: #fb7185;
+  --red-tint: rgba(251, 113, 133, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==================== Header Navigation ==================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.main-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.nav-btn:hover {
+  background: var(--card-sub);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-header {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.btn-header:hover {
+  background: var(--card-sub);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ==================== Main Container ==================== */
+
+.main-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.page-sub {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: var(--text-2);
+}
+
+.view-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* ==================== Tactile Buttons ==================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.btn-lg {
+  min-height: 54px;
+  padding: 14px 24px;
+  font-size: 1.05rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  border-bottom: 3px solid var(--blue-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+.btn-success {
+  background: var(--green);
+  color: #fff;
+  border-bottom: 3px solid var(--green-dark);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border-strong);
+  border-bottom-width: 3px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--card-sub);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+
+.btn-ghost:hover {
+  background: var(--card-sub);
+  color: var(--text);
+}
+
+.btn-link-muted {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 8px;
+}
+
+.btn-link-muted:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+/* Filter Pills */
+.pill-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.view-top .pill-group {
+  margin-bottom: 0;
+}
+
+.pill-btn {
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.pill-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.pill-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* Progress Bar */
+.bar-track {
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-track-lg {
+  height: 12px;
+  margin-bottom: 24px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ==================== VIEW 1: ホーム ==================== */
+
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.progress-badge-box {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  min-width: 240px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.progress-badge-box .bar-track {
+  grid-column: 1 / -1;
+}
+
+.progress-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.progress-pct {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.action-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.action-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge-soft {
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.stat-fraction {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.action-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.action-card p {
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+  flex: 1;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.section-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Unit List — clean, spacious clickable rows */
+.unit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.unit-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: var(--radius);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.unit-row-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.unit-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.unit-num-pill {
+  min-width: 54px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.unit-row-text strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.unit-row-text span {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+
+.unit-row-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.unit-row-arrow {
+  font-size: 1.3rem;
+  color: var(--blue);
+}
+
+/* Collapsible Rules */
+.rules-accordion {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.rules-summary {
+  list-style: none;
+  padding: 16px 22px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.rules-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-summary:hover {
+  background: var(--card-sub);
+}
+
+.rules-content {
+  padding: 4px 22px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.rules-list {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+/* ==================== VIEW 2: 型判別 ==================== */
+
+.quiz-box {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.quiz-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quiz-count {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.quiz-tag {
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.quiz-tag.past-exam {
+  background: var(--red-tint);
+  border-color: color-mix(in srgb, var(--red) 40%, transparent);
+  color: var(--red);
+}
+
+.quiz-streak {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.quiz-question {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-2);
+  margin: 0 0 14px;
+}
+
+.math-box {
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 18px;
+  text-align: center;
+  font-size: 1.5rem;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.math-box-xl {
+  padding: 32px 20px;
+  font-size: 1.85rem;
+}
+
+.big-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.big-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 112px;
+  padding: 18px 14px;
+  background: var(--card);
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 4px;
+  border-radius: var(--radius);
+  transition: all 0.12s ease;
+}
+
+.big-choice:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.big-choice:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.choice-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--card-sub);
+  border: 1.5px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+}
+
+.choice-body strong {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.choice-body small {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+
+.big-choice.correct {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.big-choice.wrong {
+  border-color: var(--red);
+  background: var(--red-tint);
+}
+
+.result-banner {
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+}
+
+.result-banner.is-correct {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.result-banner.is-wrong {
+  border-color: var(--red);
+  background: var(--red-tint);
+}
+
+.result-head {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.result-math {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.result-text {
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+}
+
+.num-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.num-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.num-dot.current {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+.num-dot.solved {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.num-dot.missed {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ==================== VIEW 3: 単元演習 ==================== */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.problem-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prob-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prob-item-btn:hover {
+  border-color: var(--blue);
+}
+
+.prob-item-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.prob-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.prob-item-top span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.prob-item-btn strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.done-pill {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.study-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.card-h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.caution-strip {
+  background: var(--red-tint);
+  border: 1.5px solid color-mix(in srgb, var(--red) 35%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.94rem;
+  margin-bottom: 22px;
+}
+
+.step-card {
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.step-card.completed {
+  border-color: var(--green);
+}
+
+.step-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.step-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-choice-btn {
+  width: 100%;
+  min-height: 58px;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 3px;
+  background: var(--card);
+  font-size: 1.15rem;
+  overflow-x: auto;
+  transition: all 0.12s ease;
+}
+
+.step-choice-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.step-choice-btn.correct {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.step-choice-btn.wrong {
+  border-color: var(--red);
+  background: var(--red-tint);
+}
+
+.step-msg {
+  margin-top: 12px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.step-msg.ok { color: var(--green); }
+.step-msg.ng { color: var(--red); }
+
+.model-box {
+  margin-top: 24px;
+  background: var(--green-tint);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.model-box h3 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.sol-row {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 0.98rem;
+}
+
+.sol-row:last-child {
+  margin-bottom: 0;
+}
+
+.sol-math {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 1.2rem;
+  overflow-x: auto;
+}
+
+/* ==================== VIEW 4: 過去問・模試 ==================== */
+
+.exam-bar {
+  position: sticky;
+  top: 65px;
+  z-index: 25;
+  background: var(--card);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.exam-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exam-bar-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.exam-timer-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 74px;
+}
+
+.exam-score-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.exam-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 20px;
+}
+
+.exam-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.exam-card-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.exam-sub {
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.exam-sub-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1.02rem;
+  margin-bottom: 12px;
+}
+
+.exam-sub-math {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.exam-memo {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+
+.exam-answer-toggle summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.exam-answer-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.exam-answer-toggle summary:hover {
+  filter: brightness(0.95);
+}
+
+.rubric-card {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.rubric-list {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+  font-size: 0.94rem;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--border);
+  font-weight: 700;
+}
+
+.score-pill {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.score-pill:hover {
+  border-color: var(--blue);
+}
+
+.score-pill.selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* ==================== VIEW 5: 公式・部分積分・グラフ ==================== */
+
+.big-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.big-tab {
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 3px;
+  background: var(--card);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.big-tab:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.big-tab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  border-bottom-color: var(--blue-dark);
+  color: #fff;
+}
+
+/* mikan-style Flashcard */
+.fc-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.study-flashcard {
+  background: var(--card);
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 4px;
+  border-radius: var(--radius);
+  min-height: 310px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 18px;
+  transition: border-color 0.14s ease;
+}
+
+.study-flashcard:hover {
+  border-color: var(--blue);
+}
+
+.fc-back {
+  display: none;
+}
+
+.study-flashcard.flipped .fc-front {
+  display: none;
+}
+
+.study-flashcard.flipped .fc-back {
+  display: block;
+}
+
+.study-flashcard.flipped {
+  border-color: var(--green);
+}
+
+.fc-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.fc-badge-ans {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.fc-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.fc-tip {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-2);
+}
+
+.fc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 12px;
+}
+
+/* Tabular Integration */
+.tab-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 1.1rem;
+}
+
+.tab-table th, .tab-table td {
+  border: 1.5px solid var(--border-strong);
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.tab-table th {
+  background: var(--card-sub);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.tab-row-hidden {
+  opacity: 0.12;
+  filter: blur(5px);
+}
+
+.tab-row-visible {
+  opacity: 1;
+  filter: none;
+  transition: opacity 0.2s ease;
+}
+
+.sign-pill {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.sign-plus { background: var(--blue-tint); color: var(--blue); }
+.sign-minus { background: var(--red-tint); color: var(--red); }
+
+.tab-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Physics Graphs */
+.phys-layout {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.preset-choice {
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: var(--card);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.preset-choice.active {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+
+.range-item {
+  margin-bottom: 16px;
+}
+
+.range-item label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.range-item input[type="range"] {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.eq-box {
+  margin-top: 16px;
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-size: 1.05rem;
+  overflow-x: auto;
+}
+
+.graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.graph-head .card-h2 {
+  margin: 0;
+}
+
+.readout-pill {
+  background: var(--green-tint);
+  color: var(--green);
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--card-sub);
+}
+
+.graph-note {
+  margin: 14px 0 0;
+  font-size: 0.96rem;
+  color: var(--text-2);
+}
+
+/* ==================== Modal ==================== */
+
+.app-modal {
+  width: min(820px, 94vw);
+  max-height: 88dvh;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+}
+
+.app-modal::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  max-height: calc(88dvh - 134px);
+}
+
+.modal-foot {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-card {
+  background: var(--card-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-size: 0.96rem;
+}
+
+.cs-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.cs-card ul, .cs-card ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-big-math {
+  font-size: 1.15rem;
+  margin: 6px 0 10px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--card);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  z-index: 90;
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 960px) {
+  .header-wrap {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .action-cards, .steps-grid, .phys-layout {
+    grid-template-columns: 1fr;
+  }
+  .unit-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .big-choices, .big-tabs, .fc-actions {
+    grid-template-columns: 1fr;
+  }
+  .math-box-xl {
+    font-size: 1.45rem;
+  }
+  .quiz-box, .study-card, .exam-card {
+    padding: 20px 16px;
+  }
+}
+
+@media print {
+  .app-header, .modal-foot, .modal-head button {
+    display: none !important;
+  }
+}
