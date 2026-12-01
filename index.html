@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微分積分III テスト対策</title>
+  <meta name="description" content="微分積分III（第4章 微分方程式）の型判別・ステップ演習・過去問・公式確認アプリ" />
+
+  <!-- Fonts: Clean readable Japanese Gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Clean Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-wrap">
+      <button type="button" class="brand-btn" data-view="dashboard">
+        <span class="brand-title">微分積分III</span>
+        <span class="brand-sub">微分方程式</span>
+      </button>
+
+      <nav class="main-nav" aria-label="メニュー">
+        <button type="button" class="nav-btn active" data-view="dashboard">ホーム</button>
+        <button type="button" class="nav-btn" data-view="classify">型判別</button>
+        <button type="button" class="nav-btn" data-view="steps">単元演習</button>
+        <button type="button" class="nav-btn" data-view="exam">過去問・模試</button>
+        <button type="button" class="nav-btn" data-view="tools">公式・グラフ</button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="btn-header" id="open-cheatsheet-btn">要点まとめ</button>
+        <button type="button" class="btn-header btn-theme theme-toggle-btn" aria-label="ダークモード切替">ダーク</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== VIEW 1: ホーム ==================== -->
+    <section class="view active" id="view-dashboard" aria-labelledby="home-title">
+      <div class="home-top">
+        <div>
+          <h1 id="home-title" class="page-title">第4章 微分方程式</h1>
+          <p class="page-sub">課題 No.1〜5 ・ 令和3年度 後期中間試験 対策</p>
+        </div>
+        <div class="progress-badge-box">
+          <span class="progress-label">全体の進捗</span>
+          <strong class="progress-pct" id="dash-readiness">0%</strong>
+          <div class="bar-track">
+            <div class="bar-fill" id="dash-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Big Primary Action Cards (Clear "What to tap") -->
+      <div class="action-cards">
+        <div class="action-card">
+          <div class="action-card-top">
+            <span class="badge-soft">大問1 対策（15点）</span>
+            <span class="stat-fraction" id="kpi-classify">0 / 16</span>
+          </div>
+          <h2>型の判別ドリル</h2>
+          <p>式を見て「変数分離・同次・その他」を素早く見分ける練習</p>
+          <button type="button" class="btn btn-primary btn-block" data-jump="classify">判別をはじめる</button>
+        </div>
+
+        <div class="action-card">
+          <div class="action-card-top">
+            <span class="badge-soft">課題 No.1〜5</span>
+            <span class="stat-fraction" id="kpi-steps">0 / 19</span>
+          </div>
+          <h2>単元別 ステップ演習</h2>
+          <p>途中式を1ステップずつ選び、記述の解答例を確認する</p>
+          <button type="button" class="btn btn-primary btn-block" data-jump="steps">演習をひらく</button>
+        </div>
+
+        <div class="action-card">
+          <div class="action-card-top">
+            <span class="badge-soft">100点満点</span>
+            <span class="stat-fraction" id="kpi-exam-r3">未受験</span>
+          </div>
+          <h2>令和3年度 過去問・模試</h2>
+          <p>タイマー付きで解き、採点基準に沿って自己採点する</p>
+          <button type="button" class="btn btn-primary btn-block" data-jump="exam">過去問を解く</button>
+        </div>
+      </div>
+
+      <!-- Compact Unit List -->
+      <div class="section-header">
+        <h2 class="section-heading">単元から選ぶ</h2>
+        <div class="section-header-right">
+          <button type="button" class="btn btn-sm btn-secondary" data-jump="tools">公式カード（<span id="kpi-cards">0/10</span>）・瞬間部分積分</button>
+          <button type="button" class="btn-link-muted" id="reset-progress-btn">記録をリセット</button>
+        </div>
+      </div>
+      <div class="unit-list" id="dashboard-unit-grid"></div>
+
+      <!-- Collapsible Deduction Checklist (Hidden by default so Home stays clean) -->
+      <details class="rules-accordion">
+        <summary class="rules-summary">
+          <span>テストで減点されないための5つの注意（クリックで開く）</span>
+          <span class="accordion-arrow" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rules-content">
+          <ol class="rules-list">
+            <li><strong>途中式と言葉を必ず書く：</strong>答えだけの場合は正解でも○にならないことがある。</li>
+            <li><strong>任意定数の置き換えを書く：</strong><span class="inline-math" data-math="|x| = e^C e^{\cdots} \Rightarrow x = \pm e^C e^{\cdots} = A e^{\cdots}"></span>（<span class="inline-math" data-math="A = \pm e^C"></span>）を省略しない。</li>
+            <li><strong>同次形の最初に3点セットを書く：</strong><span class="inline-math" data-math="u = \frac{x}{t},\ x = ut,\ \frac{dx}{dt} = \frac{du}{dt}t + u"></span> と明記し、最後に <span class="inline-math" data-math="x/t"></span> を戻す。</li>
+            <li><strong>定数変化法の検算：</strong>元の式に代入したとき <span class="inline-math" data-math="A(t)"></span> の項が必ず消える。残ったら計算ミス。</li>
+            <li><strong>冷却・上昇の符号：</strong>下降（<span class="inline-math" data-math="x > T"></span>）は <span class="inline-math" data-math="-k(x - T)"></span>、上昇（<span class="inline-math" data-math="x < T"></span>）は <span class="inline-math" data-math="k(T - x)"></span>。</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== VIEW 2: 型判別 ==================== -->
+    <section class="view" id="view-classify" aria-labelledby="cls-title">
+      <div class="view-top">
+        <div>
+          <h1 id="cls-title" class="page-title">型の判別ドリル</h1>
+          <p class="page-sub">どの解き方で解くか瞬時に判断しよう（キーボード 1・2・3 / Enter 対応）</p>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-cls-filter="all">全16問</button>
+          <button type="button" class="pill-btn" data-cls-filter="past">過去問のみ</button>
+          <button type="button" class="pill-btn" data-cls-filter="weak">未正解のみ</button>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="classify-stage">
+        <div class="quiz-progress-row">
+          <span class="quiz-count" id="cls-counter">1 / 16</span>
+          <span class="quiz-tag" id="cls-tag"></span>
+          <span class="quiz-streak">連続正解 <strong id="cls-streak">0</strong></span>
+        </div>
+        <div class="bar-track bar-track-lg">
+          <div class="bar-fill" id="cls-progress-bar" style="width: 6%"></div>
+        </div>
+
+        <p class="quiz-question">この微分方程式はどれ？</p>
+        <div class="math-box math-box-xl" id="cls-math"></div>
+
+        <div class="big-choices" role="group" aria-label="型の選択">
+          <button type="button" class="big-choice" data-choice="separable">
+            <span class="choice-num">1</span>
+            <span class="choice-body">
+              <strong>変数分離形</strong>
+              <small><span class="inline-math" data-math="f(t)g(x)"></span> の積に分けられる</small>
+            </span>
+          </button>
+          <button type="button" class="big-choice" data-choice="homogeneous">
+            <span class="choice-num">2</span>
+            <span class="choice-body">
+              <strong>同次形</strong>
+              <small><span class="inline-math" data-math="f\!\left(\frac{x}{t}\right)"></span> だけで表せる</small>
+            </span>
+          </button>
+          <button type="button" class="big-choice" data-choice="neither">
+            <span class="choice-num">3</span>
+            <span class="choice-body">
+              <strong>どちらでもない</strong>
+              <small>1階線形など（定数変化法）</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="result-banner" id="cls-feedback" hidden>
+          <div class="result-head" id="cls-fb-title"></div>
+          <div class="result-math" id="cls-fb-transform"></div>
+          <p class="result-text" id="cls-fb-reason"></p>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="cls-next-btn">次の問題へ →</button>
+        </div>
+
+        <div class="num-dots" id="cls-dots" aria-label="問題番号で移動"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 単元演習 ==================== -->
+    <section class="view" id="view-steps" aria-labelledby="steps-title">
+      <div class="view-top">
+        <div>
+          <h1 id="steps-title" class="page-title">単元別 ステップ演習</h1>
+          <p class="page-sub">途中式を1段階ずつ選んで解き、記述の解答例を確認しよう</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="step-unit-tabs" role="tablist"></div>
+
+      <div class="steps-grid">
+        <aside class="problem-sidebar" id="step-problem-list" aria-label="問題一覧"></aside>
+        <div class="study-card" id="step-workspace"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 過去問・模試 ==================== -->
+    <section class="view" id="view-exam" aria-labelledby="exam-title">
+      <div class="view-top">
+        <div>
+          <h1 id="exam-title" class="page-title">過去問・予想模試</h1>
+          <p class="page-sub">紙に途中式を書いて解き、下の「解答と採点基準」で自己採点しよう</p>
+        </div>
+        <div class="pill-group" id="exam-switcher"></div>
+      </div>
+
+      <div class="exam-bar">
+        <div class="exam-bar-group">
+          <span class="exam-bar-label">残り時間</span>
+          <strong class="exam-timer-val" id="exam-timer">60:00</strong>
+          <button type="button" class="btn btn-secondary" id="exam-timer-toggle">スタート</button>
+          <button type="button" class="btn btn-ghost" id="exam-timer-reset">リセット</button>
+        </div>
+        <div class="exam-bar-group">
+          <span class="exam-bar-label">自己採点</span>
+          <strong class="exam-score-val"><span id="exam-score-now">0</span> / 100 点</strong>
+          <button type="button" class="btn btn-primary" id="exam-save-score">点数を記録</button>
+        </div>
+      </div>
+
+      <div id="exam-paper"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 公式・グラフ ==================== -->
+    <section class="view" id="view-tools" aria-labelledby="tools-title">
+      <div class="view-top">
+        <div>
+          <h1 id="tools-title" class="page-title">公式・部分積分・グラフ</h1>
+          <p class="page-sub">暗記カード、授業方式の瞬間部分積分、冷却・落下グラフをまとめて確認</p>
+        </div>
+      </div>
+
+      <div class="big-tabs" role="tablist">
+        <button type="button" class="big-tab active" data-tool-tab="cards" role="tab" aria-selected="true">公式カード（10枚）</button>
+        <button type="button" class="big-tab" data-tool-tab="tabular" role="tab" aria-selected="false">瞬間部分積分（表）</button>
+        <button type="button" class="big-tab" data-tool-tab="physics" role="tab" aria-selected="false">冷却・落下グラフ</button>
+      </div>
+
+      <!-- Tool Panel A: Flashcards (mikan-style big card) -->
+      <div id="tool-panel-cards">
+        <div class="fc-wrap">
+          <div class="quiz-progress-row">
+            <span class="quiz-count" id="fc-counter">1 / 10</span>
+            <span class="quiz-tag" id="fc-category"></span>
+          </div>
+
+          <div class="study-flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="カードをタップしてめくる">
+            <div class="fc-front">
+              <span class="fc-badge">タップして答えを見る</span>
+              <h2 id="fc-front-title" class="fc-title"></h2>
+              <div class="math-box math-box-xl" id="fc-front-math"></div>
+            </div>
+            <div class="fc-back">
+              <span class="fc-badge fc-badge-ans">答え</span>
+              <div class="math-box math-box-xl" id="fc-back-math"></div>
+              <p class="fc-tip" id="fc-tip"></p>
+            </div>
+          </div>
+
+          <div class="fc-actions">
+            <button type="button" class="btn btn-secondary btn-lg" id="fc-prev">← 前のカード</button>
+            <button type="button" class="btn btn-success btn-lg" id="fc-mark-mastered">覚えた！</button>
+            <button type="button" class="btn btn-primary btn-lg" id="fc-next">次のカード →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Panel B: Tabular Integration -->
+      <div id="tool-panel-tabular" hidden>
+        <div class="pill-group" id="tabular-selector"></div>
+        <div class="study-card" id="tabular-stage"></div>
+      </div>
+
+      <!-- Tool Panel C: Physics Graphs -->
+      <div id="tool-panel-physics" hidden>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-phys-tab="cooling">ニュートンの冷却・加熱（大問5）</button>
+          <button type="button" class="pill-btn" data-phys-tab="drag">空気抵抗のある落下（課題No.4）</button>
+        </div>
+
+        <div id="phys-panel-cooling" class="phys-layout">
+          <div class="study-card">
+            <h2 class="card-h2">条件をかえて試す</h2>
+            <div class="preset-list">
+              <button type="button" class="preset-choice active" data-cool-preset="r3">過去問 大問5（75° → 室温 15°）</button>
+              <button type="button" class="preset-choice" data-cool-preset="hw2">課題No.2 問3（50° → 室温 15°）</button>
+              <button type="button" class="preset-choice" data-cool-preset="hw1">課題No.1 問1（温度上昇 2° → 室温 20°）</button>
+            </div>
+
+            <div class="range-item">
+              <label for="sl-x0"><span>初期温度 x(0)</span><strong id="val-x0">75</strong>°</label>
+              <input type="range" id="sl-x0" min="0" max="100" step="1" value="75" />
+            </div>
+            <div class="range-item">
+              <label for="sl-troom"><span>室温 T</span><strong id="val-troom">15</strong>°</label>
+              <input type="range" id="sl-troom" min="0" max="40" step="1" value="15" />
+            </div>
+            <div class="range-item">
+              <label for="sl-half"><span>温度差の半減時間</span><strong id="val-half">2.0</strong> 分</label>
+              <input type="range" id="sl-half" min="0.5" max="6" step="0.5" value="2" />
+            </div>
+            <div class="range-item">
+              <label for="sl-tprobe"><span>観測時刻 t</span><strong id="val-tprobe">8.0</strong> 分</label>
+              <input type="range" id="sl-tprobe" min="0" max="12" step="0.5" value="8" />
+            </div>
+
+            <div class="eq-box" id="cool-eq-box"></div>
+          </div>
+
+          <div class="study-card">
+            <div class="graph-head">
+              <h2 class="card-h2">温度の変化グラフ</h2>
+              <span class="readout-pill" id="cool-probe-readout">t = 8.0分 → 18.75°</span>
+            </div>
+            <canvas id="cooling-canvas" width="680" height="380" aria-label="ニュートンの冷却の法則グラフ"></canvas>
+            <p class="graph-note" id="cool-insight"></p>
+          </div>
+        </div>
+
+        <div id="phys-panel-drag" class="phys-layout" hidden>
+          <div class="study-card">
+            <h2 class="card-h2">定数をかえて試す（g = 9.8）</h2>
+            <div class="range-item">
+              <label for="sl-mass"><span>質量 m</span><strong id="val-mass">2.0</strong> kg</label>
+              <input type="range" id="sl-mass" min="0.5" max="10" step="0.5" value="2" />
+            </div>
+            <div class="range-item">
+              <label for="sl-kdrag"><span>抵抗係数 k</span><strong id="val-kdrag">0.5</strong> kg/s</label>
+              <input type="range" id="sl-kdrag" min="0.2" max="2.0" step="0.1" value="0.5" />
+            </div>
+            <div class="eq-box" id="drag-eq-box"></div>
+          </div>
+
+          <div class="study-card">
+            <div class="graph-head">
+              <h2 class="card-h2">速度と終端速度 mg/k</h2>
+              <span class="readout-pill" id="drag-term-readout">終端速度 39.2 m/s</span>
+            </div>
+            <canvas id="drag-canvas" width="680" height="380" aria-label="空気抵抗のある落下速度グラフ"></canvas>
+            <p class="graph-note">
+              <span class="inline-math" data-math="m, k > 0"></span> より <span class="inline-math" data-math="t \to \infty"></span> で <span class="inline-math" data-math="e^{-\frac{k}{m}t} \to 0"></span> になるため、速度は必ず終端速度 <span class="inline-math" data-math="\frac{mg}{k}"></span> に近づきます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: 要点まとめ -->
+  <dialog class="app-modal" id="cheatsheet-dialog" aria-labelledby="cs-title">
+    <div class="modal-head">
+      <h2 id="cs-title">試験直前 要点まとめ</h2>
+      <button type="button" class="btn btn-sm btn-secondary" id="close-cheatsheet-btn">閉じる</button>
+    </div>
+    <div class="modal-body">
+      <div class="cs-list">
+        <div class="cs-card">
+          <h3>1. 型の見分け方</h3>
+          <ul>
+            <li>くくり出し・指数法則で <span class="inline-math" data-math="f(t)g(x)"></span> にできる → <strong>変数分離形</strong>（例：<span class="inline-math" data-math="\frac{4}{t}+\frac{x}{t}=\frac{1}{t}(4+x)"></span>）</li>
+            <li>すべての項の次数が揃い <span class="inline-math" data-math="f(x/t)"></span> で書ける → <strong>同次形</strong></li>
+            <li><span class="inline-math" data-math="\frac{dx}{dt}+P(t)x=q(t)"></span> の形 → <strong>1階線形（定数変化法）</strong></li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h3>2. 定数変化法の4ステップ</h3>
+          <ol>
+            <li>斉次形 <span class="inline-math" data-math="\frac{dx}{dt}+P(t)x=0"></span> を解く → <span class="inline-math" data-math="x = A\phi(t)"></span></li>
+            <li><span class="inline-math" data-math="x = A(t)\phi(t)"></span> とおき、積の微分をして元の式に代入</li>
+            <li><span class="inline-math" data-math="A(t)"></span> の項が消えるのを確認 → <span class="inline-math" data-math="A'(t)"></span> を積分</li>
+            <li><span class="inline-math" data-math="x = A(t)\phi(t)"></span> に戻す（初期条件は最後に代入）</li>
+          </ol>
+        </div>
+        <div class="cs-card">
+          <h3>3. 同次形の3点セット</h3>
+          <p class="cs-big-math"><span class="inline-math" data-math="u = \frac{x}{t} \iff x = ut \implies \frac{dx}{dt} = \frac{du}{dt}t + u"></span></p>
+          <p>代入して変数分離形として解き、最後に必ず <span class="inline-math" data-math="u = \frac{x}{t}"></span> を戻す。</p>
+        </div>
+        <div class="cs-card">
+          <h3>4. よく出る積分・対数公式</h3>
+          <ul>
+            <li><span class="inline-math" data-math="\int \frac{f'(t)}{f(t)}dt = \log|f(t)| + C"></span></li>
+            <li><span class="inline-math" data-math="\int \tan t\,dt = -\log|\cos t| + C"></span></li>
+            <li><span class="inline-math" data-math="\int \cot t\,dt = \log|\sin t| + C"></span></li>
+            <li><span class="inline-math" data-math="\log|x| = \log|g(t)| + C \implies x = A g(t)\ (A=\pm e^C)"></span></li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h3>5. ニュートンの冷却の法則（大問5）</h3>
+          <p>下降（<span class="inline-math" data-math="x > T"></span>）：<span class="inline-math" data-math="\frac{dx}{dt} = -k(x - T) \implies x = Ae^{-kt} + T"></span>。途中条件の <span class="inline-math" data-math="e^{-2k}=\frac{1}{2}"></span> はそのまま4乗（<span class="inline-math" data-math="e^{-8k} = (e^{-2k})^4"></span>）すると速くて正確。</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" onclick="window.print()">印刷する</button>
+      <button type="button" class="btn btn-primary" id="close-cheatsheet-btn2">閉じる</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="data-problems.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
