@@ -1501,6 +1501,165 @@ canvas {
   margin: 6px 0 10px;
 }
 
+/* ==================== Explanations, Hints & Guides ==================== */
+
+.guide-accordion {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  background: var(--card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.guide-summary {
+  list-style: none;
+  padding: 14px 20px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-summary:hover {
+  background: var(--blue-tint);
+}
+
+.guide-body {
+  padding: 4px 20px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.guide-body ol {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-breakdown {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+.check-item {
+  line-height: 1.65;
+}
+
+.hint-box {
+  margin: 0 0 14px;
+  background: var(--card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.hint-box summary {
+  list-style: none;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.hint-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.hint-box summary:hover {
+  background: var(--blue-tint);
+}
+
+.hint-text {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.94rem;
+  color: var(--text);
+  background: var(--blue-tint);
+}
+
+.why-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--blue-tint);
+  border-left: 4px solid var(--blue);
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.why-label {
+  font-weight: 800;
+  color: var(--blue);
+  margin-right: 4px;
+}
+
+.exam-overview {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  border: 1.5px solid color-mix(in srgb, var(--blue) 30%, transparent);
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.infinite-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-top: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  border: 2px solid color-mix(in srgb, var(--blue) 35%, transparent);
+}
+
+.infinite-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.infinite-meta strong {
+  font-size: 1.02rem;
+  color: var(--blue);
+}
+
+.infinite-meta span {
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.fc-example {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  text-align: left;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
 /* Toast */
 .toast {
   position: fixed;

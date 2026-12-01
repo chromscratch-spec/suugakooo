@@ -83,12 +83,12 @@
 
         <div class="action-card">
           <div class="action-card-top">
-            <span class="badge-soft">100点満点</span>
+            <span class="badge-soft">100点満点・無限生成</span>
             <span class="stat-fraction" id="kpi-exam-r3">未受験</span>
           </div>
-          <h2>令和3年度 過去問・模試</h2>
-          <p>タイマー付きで解き、採点基準に沿って自己採点する</p>
-          <button type="button" class="btn btn-primary btn-block" data-jump="exam">過去問を解く</button>
+          <h2>過去問・無限模擬テスト</h2>
+          <p>令和3年度過去問に加え、毎回新しい100点模試を無限に生成できる</p>
+          <button type="button" class="btn btn-primary btn-block" data-jump="exam">テストをはじめる</button>
         </div>
       </div>
 
@@ -134,6 +134,20 @@
         </div>
       </div>
 
+      <details class="guide-accordion">
+        <summary class="guide-summary">
+          <span>見分け方のコツ（迷ったらこの3ステップで確認）</span>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="guide-body">
+          <ol>
+            <li><strong>くくり出し・指数法則</strong>で「<span class="inline-math" data-math="(t\text{だけの式}) \times (x\text{だけの式})"></span>」にできる？ → できたら <strong>変数分離形</strong>（例：<span class="inline-math" data-math="\frac{4}{t}+\frac{x}{t} = \frac{1}{t}(4+x)"></span>）</li>
+            <li>できなければ、右辺の <strong><span class="inline-math" data-math="x"></span> を全部 <span class="inline-math" data-math="ut"></span> に置き換えて</strong>、約分で <span class="inline-math" data-math="t"></span> が全部消える？ → <span class="inline-math" data-math="u"></span> だけ残れば <strong>同次形</strong></li>
+            <li>それでも <strong><span class="inline-math" data-math="t"></span> が残ってしまう</strong> → <strong>どちらでもない</strong>（1階線形・定数変化法で解くタイプ）</li>
+          </ol>
+        </div>
+      </details>
+
       <div class="quiz-box" id="classify-stage">
         <div class="quiz-progress-row">
           <span class="quiz-count" id="cls-counter">1 / 16</span>
@@ -175,6 +189,7 @@
           <div class="result-head" id="cls-fb-title"></div>
           <div class="result-math" id="cls-fb-transform"></div>
           <p class="result-text" id="cls-fb-reason"></p>
+          <div class="check-breakdown" id="cls-fb-checks"></div>
           <button type="button" class="btn btn-primary btn-lg btn-block" id="cls-next-btn">次の問題へ →</button>
         </div>
 
@@ -259,6 +274,7 @@
               <span class="fc-badge fc-badge-ans">答え</span>
               <div class="math-box math-box-xl" id="fc-back-math"></div>
               <p class="fc-tip" id="fc-tip"></p>
+              <div class="fc-example" id="fc-example"></div>
             </div>
           </div>
 

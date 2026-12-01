@@ -7,6 +7,7 @@
 
   const STORAGE_KEY = "calc3_mastery_v1";
   const DATA = window.CALC3_DATA;
+  const EXPLAINS = window.CALC3_EXPLANATIONS || {};
 
   const defaultState = () => ({
     theme: "light",
@@ -15,7 +16,10 @@
     cardsMastered: {},
     examBest: {},
     examScores: {},
-    examMemos: {}
+    examMemos: {},
+    infiniteSerial: 0,
+    infiniteExam: null,
+    infiniteCompleted: 0
   });
 
   function loadState() {
@@ -310,6 +314,32 @@
     renderMath(document.getElementById("cls-fb-transform"), item.transformLatex, true);
     renderRichText(document.getElementById("cls-fb-reason"), item.reason);
 
+    const checksBox = document.getElementById("cls-fb-checks");
+    const chk = EXPLAINS.classifyChecks && EXPLAINS.classifyChecks[item.id];
+    if (checksBox && chk) {
+      checksBox.innerHTML = "";
+      const row1 = document.createElement("div");
+      row1.className = "check-item";
+      const lbl1 = document.createElement("strong");
+      lbl1.textContent = "① 変数分離チェック：";
+      const sp1 = document.createElement("span");
+      renderRichText(sp1, chk.sepCheck);
+      row1.append(lbl1, sp1);
+
+      const row2 = document.createElement("div");
+      row2.className = "check-item";
+      const lbl2 = document.createElement("strong");
+      lbl2.textContent = "② 同次形チェック（x=ut）：";
+      const sp2 = document.createElement("span");
+      renderRichText(sp2, chk.homCheck);
+      row2.append(lbl2, sp2);
+
+      checksBox.append(row1, row2);
+      checksBox.hidden = false;
+    } else if (checksBox) {
+      checksBox.hidden = true;
+    }
+
     const currentDot = document.querySelectorAll("#cls-dots .num-dot")[clsIndex];
     if (currentDot) {
       currentDot.classList.remove("solved", "missed");
@@ -432,6 +462,7 @@
     });
 
     const stepsContainer = document.getElementById("step-cards-container");
+    const detail = EXPLAINS.stepDetails && EXPLAINS.stepDetails[prob.id];
     prob.steps.forEach((st, idx) => {
       if (idx > prog.completedSteps) return;
       const isDone = idx < prog.completedSteps;
@@ -441,6 +472,20 @@
       const h3 = document.createElement("h3");
       h3.textContent = st.question;
       card.appendChild(h3);
+
+      // Step Hint toggle
+      const hintStr = detail && detail.hints && detail.hints[idx];
+      if (hintStr) {
+        const hintDetails = document.createElement("details");
+        hintDetails.className = "hint-box";
+        const sum = document.createElement("summary");
+        sum.textContent = "ヒント（考え方）をみる ▾";
+        const body = document.createElement("div");
+        body.className = "hint-text";
+        renderRichText(body, hintStr);
+        hintDetails.append(sum, body);
+        card.appendChild(hintDetails);
+      }
 
       const optWrap = document.createElement("div");
       optWrap.className = "step-choices";
@@ -496,8 +541,8 @@
     if (prog.showModel) {
       const box = document.createElement("div");
       box.className = "model-box";
-      box.innerHTML = `<h3>記述の解答例（このまま書けば減点なし）</h3>`;
-      prob.modelAnswer.forEach((line) => {
+      box.innerHTML = `<h3>くわしい解説つき 記述の解答例</h3>`;
+      prob.modelAnswer.forEach((line, lineIdx) => {
         const row = document.createElement("div");
         row.className = "sol-row";
         if (line.text) {
@@ -511,6 +556,18 @@
           renderMath(m, line.latex, true);
           row.appendChild(m);
         }
+        const whyStr = detail && detail.lineExplains && detail.lineExplains[lineIdx];
+        if (whyStr) {
+          const why = document.createElement("div");
+          why.className = "why-note";
+          const lbl = document.createElement("span");
+          lbl.className = "why-label";
+          lbl.textContent = "なぜこうなる？：";
+          const sp = document.createElement("span");
+          renderRichText(sp, whyStr);
+          why.append(lbl, sp);
+          row.appendChild(why);
+        }
         box.appendChild(row);
       });
       modelWrap.appendChild(box);
@@ -518,11 +575,27 @@
   }
 
   // ==========================================================================
-  // MODULE 4: 過去問・予想模試
+  // MODULE 4: 過去問・予想模試・無限模擬テスト
   // ==========================================================================
   let currentExamId = DATA.exams[0].id;
   let examSecondsLeft = 60 * 60;
   let examTimerInterval = null;
+
+  function ensureInfiniteExam(forceNew = false) {
+    if (forceNew || !state.infiniteExam) {
+      state.infiniteSerial = (state.infiniteSerial || 0) + 1;
+      state.infiniteExam = window.generateInfiniteExam(state.infiniteSerial);
+      state.examScores["exam-infinite"] = {};
+      state.examMemos["exam-infinite"] = {};
+      saveState();
+    }
+    return state.infiniteExam;
+  }
+
+  function getActiveExam() {
+    if (currentExamId === "exam-infinite") return ensureInfiniteExam(false);
+    return DATA.exams.find((e) => e.id === currentExamId) || DATA.exams[0];
+  }
 
   function formatMMSS(sec) {
     const m = Math.floor(sec / 60);
@@ -539,25 +612,36 @@
   function renderExamView() {
     const sw = document.getElementById("exam-switcher");
     sw.innerHTML = "";
-    DATA.exams.forEach((ex) => {
-      const best = state.examBest[ex.id];
+    const examTabs = [
+      ...DATA.exams.map((ex) => ({
+        id: ex.id,
+        label: ex.id === "exam-r3"
+          ? `令和3年度 過去問${state.examBest[ex.id] !== undefined ? ` (${state.examBest[ex.id]}点)` : ""}`
+          : `予想模試${state.examBest[ex.id] !== undefined ? ` (${state.examBest[ex.id]}点)` : ""}`
+      })),
+      {
+        id: "exam-infinite",
+        label: `無限模試${state.examBest["exam-infinite"] !== undefined ? ` (最高${state.examBest["exam-infinite"]}点)` : "（自動生成）"}`
+      }
+    ];
+
+    examTabs.forEach((tab) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `pill-btn ${ex.id === currentExamId ? "active" : ""}`;
-      btn.textContent = ex.id === "exam-r3"
-        ? `令和3年度 過去問${best !== undefined ? ` (${best}点)` : ""}`
-        : `予想模試${best !== undefined ? ` (${best}点)` : ""}`;
+      btn.className = `pill-btn ${tab.id === currentExamId ? "active" : ""}`;
+      btn.textContent = tab.label;
       btn.addEventListener("click", () => {
-        currentExamId = ex.id;
+        currentExamId = tab.id;
+        if (currentExamId === "exam-infinite") ensureInfiniteExam(false);
         stopExamTimer();
-        examSecondsLeft = ex.timeLimitMin * 60;
+        examSecondsLeft = getActiveExam().timeLimitMin * 60;
         document.getElementById("exam-timer").textContent = formatMMSS(examSecondsLeft);
         renderExamView();
       });
       sw.appendChild(btn);
     });
 
-    const exam = DATA.exams.find((e) => e.id === currentExamId);
+    const exam = getActiveExam();
     if (!state.examScores[currentExamId]) state.examScores[currentExamId] = {};
     if (!state.examMemos[currentExamId]) state.examMemos[currentExamId] = {};
     const scores = state.examScores[currentExamId];
@@ -573,7 +657,33 @@
       <p style="margin:0;color:var(--text-2)">${exam.description}</p>
       <p style="margin:8px 0 0;color:var(--red);font-weight:700">注意：全ての問題で途中式・図・言葉を入れること（答えのみは不正解になる場合あり）</p>
     `;
+
+    if (currentExamId === "exam-infinite") {
+      const infBar = document.createElement("div");
+      infBar.className = "infinite-banner";
+      infBar.innerHTML = `
+        <div class="infinite-meta">
+          <strong>第 ${state.infiniteSerial} 回 オリジナル100点模試（全問成立検証済み）</strong>
+          <span>これまでに採点した無限模試：${state.infiniteCompleted || 0} 回${state.examBest["exam-infinite"] !== undefined ? ` ／ 最高点 ${state.examBest["exam-infinite"]} 点` : ""}</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="gen-new-exam-btn">新しい模試を作る ↻</button>
+      `;
+      intro.appendChild(infBar);
+    }
+
     paper.appendChild(intro);
+
+    const genBtn = document.getElementById("gen-new-exam-btn");
+    if (genBtn) {
+      genBtn.addEventListener("click", () => {
+        ensureInfiniteExam(true);
+        stopExamTimer();
+        examSecondsLeft = 60 * 60;
+        document.getElementById("exam-timer").textContent = formatMMSS(examSecondsLeft);
+        renderExamView();
+        showToast(`新しい「無限模擬テスト #${state.infiniteSerial}」を作成しました！`);
+      });
+    }
 
     exam.questions.forEach((q, qIdx) => {
       const card = document.createElement("section");
@@ -614,9 +724,7 @@
             <div class="rubric-card">
               <div class="rubric-solution"></div>
               <div style="margin-top:12px;font-weight:800;color:var(--green)">採点ポイント：</div>
-              <ul class="rubric-list">
-                ${sq.rubric.map((r) => `<li>${r}</li>`).join("")}
-              </ul>
+              <ul class="rubric-list"></ul>
               <div class="score-row">
                 <span>点数を選ぶ：</span>
               </div>
@@ -624,7 +732,19 @@
           </details>
         `;
 
-        renderMath(subBox.querySelector(".exam-sub-math"), sq.latex, true);
+        const subMathEl = subBox.querySelector(".exam-sub-math");
+        if (sq.latex) {
+          renderMath(subMathEl, sq.latex, true);
+        } else {
+          subMathEl.remove();
+        }
+
+        const rubUl = subBox.querySelector(".rubric-list");
+        sq.rubric.forEach((r) => {
+          const li = document.createElement("li");
+          renderRichText(li, r);
+          rubUl.appendChild(li);
+        });
 
         const memoInput = subBox.querySelector(".exam-memo");
         memoInput.value = memos[subKey] || "";
@@ -634,7 +754,19 @@
         });
 
         const solWrap = subBox.querySelector(".rubric-solution");
-        sq.solutionSteps.forEach((step) => {
+        const exExp = EXPLAINS.examExplains && EXPLAINS.examExplains[currentExamId] && EXPLAINS.examExplains[currentExamId][subKey];
+        const overviewStr = sq.overview || (exExp && exExp.overview);
+        if (overviewStr) {
+          const ov = document.createElement("div");
+          ov.className = "exam-overview";
+          const lbl = document.createElement("strong");
+          lbl.textContent = "解き方の方針：";
+          const sp = document.createElement("span");
+          renderRichText(sp, overviewStr);
+          ov.append(lbl, sp);
+          solWrap.appendChild(ov);
+        }
+        sq.solutionSteps.forEach((step, sIdx) => {
           const line = document.createElement("div");
           line.className = "sol-row";
           if (step.text) {
@@ -647,6 +779,18 @@
             m.className = "sol-math";
             renderMath(m, step.latex, true);
             line.appendChild(m);
+          }
+          const noteStr = (sq.lineNotes && sq.lineNotes[sIdx]) || (exExp && exExp.lineNotes && exExp.lineNotes[sIdx]);
+          if (noteStr) {
+            const why = document.createElement("div");
+            why.className = "why-note";
+            const lbl = document.createElement("span");
+            lbl.className = "why-label";
+            lbl.textContent = "解説：";
+            const sp = document.createElement("span");
+            renderRichText(sp, noteStr);
+            why.append(lbl, sp);
+            line.appendChild(why);
           }
           solWrap.appendChild(line);
         });
@@ -812,6 +956,14 @@
     renderMath(document.getElementById("fc-front-math"), card.frontLatex, true);
     renderMath(document.getElementById("fc-back-math"), card.backLatex, true);
     document.getElementById("fc-tip").textContent = card.tip;
+    const fcExEl = document.getElementById("fc-example");
+    const fcExStr = EXPLAINS.flashcardExamples && EXPLAINS.flashcardExamples[card.id];
+    if (fcExEl && fcExStr) {
+      renderRichText(fcExEl, fcExStr);
+      fcExEl.hidden = false;
+    } else if (fcExEl) {
+      fcExEl.hidden = true;
+    }
 
     const markBtn = document.getElementById("fc-mark-mastered");
     const mastered = Boolean(state.cardsMastered[card.id]);
@@ -1157,7 +1309,7 @@
     });
     document.getElementById("exam-timer-reset").addEventListener("click", () => {
       stopExamTimer();
-      const exam = DATA.exams.find((e) => e.id === currentExamId);
+      const exam = getActiveExam();
       examSecondsLeft = exam.timeLimitMin * 60;
       document.getElementById("exam-timer").textContent = formatMMSS(examSecondsLeft);
     });
@@ -1166,6 +1318,9 @@
       const total = Object.values(scores).reduce((a, b) => a + b, 0);
       const prev = state.examBest[currentExamId] ?? -1;
       if (total >= prev) state.examBest[currentExamId] = total;
+      if (currentExamId === "exam-infinite") {
+        state.infiniteCompleted = (state.infiniteCompleted || 0) + 1;
+      }
       saveState();
       updateDashboard();
       renderExamView();
